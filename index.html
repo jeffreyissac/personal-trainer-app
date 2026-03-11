@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitCoach Pro — Your Personal AI Trainer</title>
+    <meta name="description" content="BMI calculator, workout plans, daily tasks, reminders and AI coaching." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">💪</div>
+            <span class="brand-name">FitCoach<span class="accent">Pro</span></span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">🏠</span><span class="nav-label">Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-section="bmi">
+                <span class="nav-icon">⚖️</span><span class="nav-label">BMI Calculator</span>
+            </a>
+            <a href="#" class="nav-item" data-section="exercise">
+                <span class="nav-icon">🏋️</span><span class="nav-label">Exercise Plan</span>
+            </a>
+            <a href="#" class="nav-item" data-section="tasks">
+                <span class="nav-icon">✅</span><span class="nav-label">Daily Tasks</span>
+            </a>
+            <a href="#" class="nav-item" data-section="reminders">
+                <span class="nav-icon">🔔</span><span class="nav-label">Reminders</span>
+            </a>
+            <a href="#" class="nav-item" data-section="trainer">
+                <span class="nav-icon">🤖</span><span class="nav-label">AI Trainer</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar" id="userAvatarSidebar">🧑</div>
+                <div class="user-info">
+                    <span class="user-name" id="userNameSidebar">Athlete</span>
+                    <span class="user-level" id="userLevelSidebar">Beginner</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <button class="hamburger" id="hamburger">&#9776;</button>
+
+    <main class="main-content" id="mainContent">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+            <div class="page-header">
+                <div>
+                    <h1>Good <span id="greetingTime">Morning</span>, <span id="greetingName">Athlete</span>! 👋</h1>
+                    <p class="subtitle" id="headerDate"></p>
+                </div>
+            </div>
+
+            <div class="setup-card glass" id="setupCard">
+                <div class="setup-icon">🚀</div>
+                <h2>Set Up Your Profile</h2>
+                <p>Tell us about yourself for a personalized experience!</p>
+                <div class="form-row">
+                    <div class="form-group"><label>Your Name</label><input type="text" id="profileName"
+                            placeholder="Enter your name" /></div>
+                    <div class="form-group"><label>Age</label><input type="number" id="profileAge" placeholder="25"
+                            min="10" max="100" /></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="profileGender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fitness Goal</label>
+                        <select id="profileGoal">
+                            <option value="lose">Lose Weight</option>
+                            <option value="gain">Gain Muscle</option>
+                            <option value="maintain">Maintain Fitness</option>
+                            <option value="endurance">Build Endurance</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-large" id="saveProfile">🎯 Start My Journey</button>
+            </div>
+
+            <div class="stats-grid hidden" id="statsGrid">
+                <div class="stat-card glass">
+                    <div class="stat-icon">⚖️</div>
+                    <div class="stat-value" id="dashBMI">—</div>
+                    <div class="stat-label">BMI Score</div>
+                    <div class="stat-badge" id="dashBMIBadge">Not calculated</div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon">🔥</div>
+                    <div class="stat-value" id="dashStreak">0</div>
+                    <div class="stat-label">Day Streak</div>
+                    <div class="stat-badge good">Keep going!</div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="dashTasks">0/0</div>
+                    <div class="stat-label">Tasks Today</div>
+                    <div class="stat-badge" id="dashTaskBadge">No tasks set</div>
+                </div>
+                <div class="stat-card glass">
+                    <div class="stat-icon">🏋️</div>
+                    <div class="stat-value" id="dashWorkouts">0</div>
+                    <div class="stat-label">Workouts This Week</div>
+                    <div class="stat-badge good">Great progress!</div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid hidden" id="dashboardGrid">
+                <div class="dash-card glass">
+                    <h3>📅 Today's Workout</h3>
+                    <div id="todayWorkout" class="today-workout-list"></div>
+                </div>
+                <div class="dash-card glass">
+                    <h3>🎯 Coach Tip</h3>
+                    <div class="trainer-bubble">
+                        <div class="trainer-avatar">🤖</div>
+                        <div class="trainer-message" id="dashTipText">Click refresh for a tip!</div>
+                    </div>
+                    <button class="btn btn-sm btn-ghost" id="refreshTip">🔄 New Tip</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BMI CALCULATOR -->
+        <section class="page" id="page-bmi">
+            <div class="page-header">
+                <h1>⚖️ BMI Calculator</h1>
+                <p class="subtitle">Calculate your Body Mass Index</p>
+            </div>
+            <div class="bmi-layout">
+                <div class="bmi-form-card glass">
+                    <h2>Your Details</h2>
+                    <div class="unit-toggle">
+                        <button class="toggle-btn active" id="metricBtn" data-unit="metric">Metric (kg / cm)</button>
+                        <button class="toggle-btn" id="imperialBtn" data-unit="imperial">Imperial (lbs / in)</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (<span id="weightUnit">kg</span>)</label>
+                        <div class="input-slider-group">
+                            <input type="number" id="bmiWeight" placeholder="70" min="20" max="500" />
+                            <input type="range" class="slider" id="bmiWeightSlider" min="20" max="200" value="70" />
+                        </div>
+                    </div>
+                    <div class="form-group" id="heightMetricGroup">
+                        <label>Height (cm)</label>
+                        <div class="input-slider-group">
+                            <input type="number" id="bmiHeight" placeholder="175" min="50" max="250" />
+                            <input type="range" class="slider" id="bmiHeightSlider" min="100" max="220" value="175" />
+                        </div>
+                    </div>
+                    <div class="form-group hidden" id="heightImperialGroup">
+                        <label>Height</label>
+                        <div class="height-imperial">
+                            <input type="number" id="bmiHeightFt" placeholder="5" min="1" max="9" /> <span>ft</span>
+                            <input type="number" id="bmiHeightIn" placeholder="9" min="0" max="11" /> <span>in</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" id="bmiAge" placeholder="25" min="2" max="120" />
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <div class="gender-buttons">
+                            <button class="gender-btn active" data-gender="male">♂ Male</button>
+                            <button class="gender-btn" data-gender="female">♀ Female</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" id="calculateBMI">⚡ Calculate BMI</button>
+                </div>
+
+                <div class="bmi-result-card glass" id="bmiResultCard">
+                    <div class="bmi-gauge-wrap">
+                        <canvas id="bmiGaugeCanvas" width="260" height="150"></canvas>
+                    </div>
+                    <div class="bmi-score" id="bmiScore">—</div>
+                    <div class="bmi-category" id="bmiCategory">Enter your details</div>
+                    <div class="bmi-advice" id="bmiAdvice">Fill in weight &amp; height to see your BMI analysis</div>
+                    <div class="bmi-scale-bars">
+                        <div class="scale-bar" data-cat="Underweight" style="--clr:#00d4ff">
+                            <span>Underweight</span><strong>&lt; 18.5</strong></div>
+                        <div class="scale-bar" data-cat="Normal" style="--clr:#00ff88">
+                            <span>Normal</span><strong>18.5–24.9</strong></div>
+                        <div class="scale-bar" data-cat="Overweight" style="--clr:#ffcc00">
+                            <span>Overweight</span><strong>25–29.9</strong></div>
+                        <div class="scale-bar" data-cat="Obese" style="--clr:#ff4444"><span>Obese</span><strong>≥
+                                30</strong></div>
+                    </div>
+                    <div class="ideal-weight-box hidden" id="idealWeightBox">
+                        <h4>🎯 Ideal Weight Range</h4>
+                        <p id="idealWeightText"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXERCISE PLAN -->
+        <section class="page" id="page-exercise">
+            <div class="page-header">
+                <div>
+                    <h1>🏋️ Exercise Plan</h1>
+                    <p class="subtitle">Your personalized weekly workout schedule</p>
+                </div>
+                <button class="btn btn-primary" id="autoGeneratePlan">⚡ Auto-Generate Plan</button>
+            </div>
+            <div class="day-tabs" id="dayTabs"></div>
+            <div class="exercise-layout">
+                <div class="workout-day-card glass">
+                    <div class="workout-day-header">
+                        <h2 id="selectedDayTitle">Monday</h2>
+                        <div class="workout-day-badge" id="workoutDayBadge">—</div>
+                    </div>
+                    <div class="exercise-list" id="exerciseList"></div>
+                    <button class="btn btn-outline btn-block" id="addExerciseBtn">+ Add Exercise</button>
+                </div>
+                <div class="add-exercise-panel glass hidden" id="addExercisePanel">
+                    <h3>➕ Add Exercise</h3>
+                    <div class="form-group"><label>Name</label><input type="text" id="exName"
+                            placeholder="e.g. Push-ups" /></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Sets</label><input type="number" id="exSets" placeholder="3"
+                                min="1" /></div>
+                        <div class="form-group"><label>Reps / Duration</label><input type="text" id="exReps"
+                                placeholder="12 reps" /></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="exCategory">
+                                <option value="strength">💪 Strength</option>
+                                <option value="cardio">❤️ Cardio</option>
+                                <option value="flexibility">🧘 Flexibility</option>
+                                <option value="hiit">⚡ HIIT</option>
+                                <option value="core">🎯 Core</option>
+                            </select>
+                        </div>
+                        <div class="form-group"><label>Rest (sec)</label><input type="number" id="exRest"
+                                placeholder="60" /></div>
+                    </div>
+                    <div class="form-group"><label>Est. Calories Burned</label><input type="number" id="exCalories"
+                            placeholder="50" /></div>
+                    <div class="panel-buttons">
+                        <button class="btn btn-primary" id="saveExercise">💾 Save</button>
+                        <button class="btn btn-ghost" id="cancelExercise">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DAILY TASKS -->
+        <section class="page" id="page-tasks">
+            <div class="page-header">
+                <h1>✅ Daily Tasks</h1>
+                <p class="subtitle">Track your daily health &amp; fitness habits</p>
+            </div>
+            <div class="tasks-progress glass">
+                <div class="progress-info">
+                    <span>Today's Progress</span>
+                    <span id="taskProgressText">0 / 0 tasks</span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="taskProgressFill" style="width:0%"></div>
+                </div>
+                <div class="progress-emoji" id="progressEmoji">🌱 Start your day!</div>
+            </div>
+            <div class="task-tabs">
+                <button class="task-tab active" data-filter="all">All</button>
+                <button class="task-tab" data-filter="health">🏥 Health</button>
+                <button class="task-tab" data-filter="fitness">🏃 Fitness</button>
+                <button class="task-tab" data-filter="nutrition">🥗 Nutrition</button>
+                <button class="task-tab" data-filter="mental">🧠 Mental</button>
+                <button class="task-tab" data-filter="custom">📝 Custom</button>
+            </div>
+            <div class="quick-add glass">
+                <input type="text" id="newTaskInput" placeholder="Add a new task..." />
+                <select id="newTaskCategory">
+                    <option value="health">🏥 Health</option>
+                    <option value="fitness">🏃 Fitness</option>
+                    <option value="nutrition">🥗 Nutrition</option>
+                    <option value="mental">🧠 Mental</option>
+                    <option value="custom">📝 Custom</option>
+                </select>
+                <input type="time" id="newTaskTime" />
+                <button class="btn btn-primary" id="addTaskBtn">+ Add</button>
+            </div>
+            <div class="task-list" id="taskList"></div>
+            <div style="text-align:center;margin-top:1rem">
+                <button class="btn btn-ghost" id="loadDefaultTasks">📋 Load Default Schedule</button>
+            </div>
+        </section>
+
+        <!-- REMINDERS -->
+        <section class="page" id="page-reminders">
+            <div class="page-header">
+                <div>
+                    <h1>🔔 Reminders</h1>
+                    <p class="subtitle">Never miss a workout or healthy habit</p>
+                </div>
+                <button class="btn btn-primary" id="enableNotifBtn">Enable Notifications</button>
+            </div>
+            <div class="notif-status glass" id="notifStatus">
+                <div class="notif-icon">🔕</div>
+                <div>
+                    <strong id="notifStatusText">Notifications Disabled</strong>
+                    <p id="notifStatusDesc">Enable to receive fitness reminders</p>
+                </div>
+            </div>
+            <div class="reminder-form glass">
+                <h3>➕ Create Reminder</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>Title</label><input type="text" id="reminderTitle"
+                            placeholder="e.g. Morning Workout" /></div>
+                    <div class="form-group"><label>Time</label><input type="time" id="reminderTime" value="07:00" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="reminderCategory">
+                            <option value="workout">🏋️ Workout</option>
+                            <option value="meal">🥗 Meal</option>
+                            <option value="water">💧 Water</option>
+                            <option value="meditation">🧘 Meditation</option>
+                            <option value="sleep">😴 Sleep</option>
+                            <option value="custom">📝 Custom</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Repeat</label>
+                        <select id="reminderRepeat">
+                            <option value="daily">Every Day</option>
+                            <option value="weekdays">Weekdays</option>
+                            <option value="weekends">Weekends</option>
+                            <option value="once">Once</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>Message</label><input type="text" id="reminderMessage"
+                        placeholder="Time to crush your workout!" /></div>
+                <button class="btn btn-primary" id="addReminderBtn">🔔 Set Reminder</button>
+            </div>
+            <div class="reminder-list" id="reminderList"></div>
+        </section>
+
+        <!-- AI TRAINER -->
+        <section class="page" id="page-trainer">
+            <div class="page-header">
+                <h1>🤖 AI Personal Trainer</h1>
+                <p class="subtitle">Get personalized coaching, motivation, and advice</p>
+            </div>
+            <div class="trainer-layout">
+                <div class="trainer-chat-card glass">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="chat-msg trainer-msg">
+                            <div class="msg-avatar">🤖</div>
+                            <div class="msg-bubble">Hey! I'm <strong>Coach AI</strong> — your personal fitness trainer.
+                                Ask me anything about fitness, nutrition, or motivation! 💪</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chatInput" placeholder="Ask your coach anything..." />
+                        <button class="btn btn-primary" id="chatSendBtn">Send 🚀</button>
+                    </div>
+                </div>
+                <div class="trainer-sidebar-panel">
+                    <div class="quick-questions glass">
+                        <h3>💬 Quick Questions</h3>
+                        <button class="quick-q-btn" data-q="What's the best exercise for beginners?">🏃 Beginner
+                            workout?</button>
+                        <button class="quick-q-btn" data-q="How many calories to lose weight?">🍎 Calorie
+                            target?</button>
+                        <button class="quick-q-btn" data-q="How much water should I drink daily?">💧 Water
+                            intake?</button>
+                        <button class="quick-q-btn" data-q="What is the best time to workout?">⏰ Best workout
+                            time?</button>
+                        <button class="quick-q-btn" data-q="How do I build muscle fast?">💪 Build muscle?</button>
+                        <button class="quick-q-btn" data-q="Give me a motivation boost!">🔥 Motivate me!</button>
+                        <button class="quick-q-btn" data-q="What should I eat before a workout?">🥗 Pre-workout
+                            food?</button>
+                        <button class="quick-q-btn" data-q="How do I recover faster after workouts?">😴 Recovery
+                            tips?</button>
+                    </div>
+                    <div class="coach-profile glass">
+                        <div class="coach-avatar-big">🤖</div>
+                        <h3>Coach AI</h3>
+                        <p>Your 24/7 personal fitness assistant with expert knowledge.</p>
+                        <div class="coach-stats">
+                            <div class="coach-stat"><strong id="chatCount">0</strong><span>Messages</span></div>
+                            <div class="coach-stat"><strong id="tipCount">0</strong><span>Tips Given</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- TOAST -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- TIMER MODAL -->
+    <div class="modal-overlay hidden" id="timerModal">
+        <div class="modal-box glass">
+            <h2>⏱️ Exercise Timer</h2>
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <p id="timerExerciseName">Ready</p>
+            <div class="timer-buttons">
+                <button class="btn btn-primary" id="timerStart">▶ Start</button>
+                <button class="btn btn-ghost" id="timerPause">⏸ Pause</button>
+                <button class="btn btn-outline" id="timerReset">↺ Reset</button>
+                <button class="btn btn-ghost" id="timerClose">✕ Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
